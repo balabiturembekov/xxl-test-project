@@ -39,36 +39,23 @@ REST API для мебельного магазина, позволяющий п
 
 ### С помощью Docker (рекомендуется)
 
-1. Клонируйте репозиторий:
+1. Клонируйте репозиторий и запустите одной командой:
    ```bash
-   git clone <repository-url>
-   cd magazine
+   docker compose up --build
+   ```
+   Проект автоматически:
+   - создаст каталог `logs/`
+   - применит миграции
+   - соберёт статику
+
+4. (Опционально) Создайте суперпользователя:
+   ```bash
+   docker compose exec web python manage.py createsuperuser
    ```
 
-2. Создайте файл `.env` на основе `.env.example`:
+5. (Опционально) Загрузите тестовые данные:
    ```bash
-   cp .env.example .env
-   ```
-
-3. Запустите проект:
-   ```bash
-   docker-compose up --build
-   ```
-
-4. Создайте суперпользователя (в отдельном терминале):
-   ```bash
-   docker-compose exec web python manage.py createsuperuser
-   ```
-
-5. Добавьте тестовые данные (опционально):
-   ```bash
-   docker-compose exec web python manage.py shell
-   ```
-   ```python
-   from api.models import Furniture
-   Furniture.objects.create(name="Деревянный стол", price=15000, category="стол")
-   Furniture.objects.create(name="Офисное кресло", price=8000, category="стул")
-   Furniture.objects.create(name="Угловой диван", price=45000, category="диван")
+   docker compose exec web python manage.py load_sample_data
    ```
 
 ### Локальный запуск

@@ -2,42 +2,20 @@
 
 ## Запуск с Docker (рекомендуется)
 
-1. **Клонируйте проект и перейдите в директорию:**
+1. **Одна команда:**
    ```bash
-   cd magazine
+   docker compose up --build
+   ```
+   Проект сам создаст `logs/`, применит миграции и запустит сервер.
+
+2. **(Опционально) Создайте суперпользователя:**
+   ```bash
+   docker compose exec web python manage.py createsuperuser
    ```
 
-2. **Создайте файл .env:**
+3. **(Опционально) Загрузите тестовые данные:**
    ```bash
-   cat > .env << EOF
-   SECRET_KEY=django-insecure-9rz_p2xfmia@8q#^6fmm#$@442j$l#te=uljo^k5f2q69s2n-z
-   DEBUG=True
-   ALLOWED_HOSTS=localhost,127.0.0.1,0.0.0.0
-   DB_NAME=magazine_db
-   DB_USER=postgres
-   DB_PASSWORD=postgres
-   DB_HOST=db
-   DB_PORT=5432
-   EMAIL_HOST=mailhog
-   EMAIL_PORT=1025
-   EMAIL_USE_TLS=False
-   DEFAULT_FROM_EMAIL=noreply@magazine.com
-   EOF
-   ```
-
-3. **Запустите проект:**
-   ```bash
-   docker-compose up --build
-   ```
-
-4. **В отдельном терминале создайте суперпользователя:**
-   ```bash
-   docker-compose exec web python manage.py createsuperuser
-   ```
-
-5. **Загрузите тестовые данные:**
-   ```bash
-   docker-compose exec web python manage.py load_sample_data
+   docker compose exec web python manage.py load_sample_data
    ```
 
 ## Проверка работы
